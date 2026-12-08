@@ -11,10 +11,14 @@ android {
 
     signingConfigs {
         create("lightsdkDev") {
-            // Shared Light dev keystore, sourced from the SDK submodule. Light's
-            // build service ignores this (it builds with -DlightSdk.unsigned=true
-            // and signs with its own key); it only matters for local installs.
-            storeFile = rootProject.file("light-sdk/sdk/keys/lightsdk-dev.jks")
+            // Shared Light dev keystore, sourced from the SDK. Locally the SDK
+            // lives in the light-sdk/ submodule; in Light's builder workspace
+            // it sits at the repo root. Light's build service clears signing
+            // (it builds with -DlightSdk.unsigned=true and signs with its own
+            // key); this only matters for local installs.
+            val sdkDir = rootProject.file("light-sdk/sdk").takeIf { it.isDirectory }
+                ?: rootProject.file("sdk")
+            storeFile = sdkDir.resolve("keys/lightsdk-dev.jks")
             storePassword = "android"
             keyAlias = "lightsdk-dev"
             keyPassword = "android"
@@ -58,4 +62,5 @@ kotlin {
 
 dependencies {
     implementation(project(":sdk:client"))
+    testImplementation(libs.kotlin.test)
 }

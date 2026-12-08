@@ -1,4 +1,4 @@
-package com.thelightphone.yubikey
+package com.tthayer.yubikey
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -8,19 +8,20 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import com.thelightphone.sdk.InitialScreen
 import com.thelightphone.sdk.LightScreen
 import com.thelightphone.sdk.SealedLightActivity
-import com.thelightphone.sdk.security.OathCode
+import com.thelightphone.sdk.nfc.DefaultLightNfc
+import com.thelightphone.sdk.nfc.LightNfc
 import com.thelightphone.sdk.ui.LightBarButton
 import com.thelightphone.sdk.ui.LightBottomBar
 import com.thelightphone.sdk.ui.LightScrollView
@@ -32,16 +33,19 @@ import com.thelightphone.sdk.ui.LightThemeTokens
 import com.thelightphone.sdk.ui.LightTopBar
 import com.thelightphone.sdk.ui.LightTopBarCenter
 import com.thelightphone.sdk.ui.gridUnitsAsDp
+import com.tthayer.yubikey.oath.OathCode
 import kotlinx.coroutines.delay
 
 @InitialScreen
 class YubiKeyHomeScreen(sealedActivity: SealedLightActivity) :
     LightScreen<Unit, YubiKeyViewModel>(sealedActivity) {
 
+    private val nfc: LightNfc = DefaultLightNfc(sealedActivity)
+
     override val viewModelClass: Class<YubiKeyViewModel>
         get() = YubiKeyViewModel::class.java
 
-    override fun createViewModel() = YubiKeyViewModel(lightContext.securityKey)
+    override fun createViewModel() = YubiKeyViewModel(nfc)
 
     @Composable
     override fun Content() {
@@ -67,13 +71,9 @@ class YubiKeyHomeScreen(sealedActivity: SealedLightActivity) :
                 ) {
                     when (val s = state) {
                         is YubiKeyUiState.Idle -> CenteredMessage(
-                            if (viewModel.usbConnected()) {
-                                "YubiKey plugged in.\nTap READ to show your codes."
-                            } else {
-                                "Hold your YubiKey flat to the back of the phone to show your codes."
-                            }
+                            "Hold your YubiKey flat to the back of the phone to show your codes."
                         )
-                        is YubiKeyUiState.Reading -> CenteredMessage("Reading…")
+                        is YubiKeyUiState.Reading -> CenteredMessage("Hold your YubiKey against the phone…")
                         is YubiKeyUiState.Failed -> CenteredMessage(s.message)
                         is YubiKeyUiState.Loaded ->
                             if (s.codes.isEmpty()) {
@@ -153,7 +153,7 @@ class YubiKeyHomeScreen(sealedActivity: SealedLightActivity) :
                         lighten = expired,
                     )
                     LightText(
-                        text = if (expired) "expired — present key again" else "resets in ${remaining}s",
+                        text = if (expired) "expired — tap READ and present the key again" else "resets in ${remaining}s",
                         variant = LightTextVariant.Copy,
                         lighten = true,
                     )

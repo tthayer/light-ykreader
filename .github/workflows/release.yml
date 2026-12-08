@@ -15,7 +15,6 @@ concurrency:
 
 permissions:
   contents: write   # push the version-bump commit, create the tag + release
-  packages: read    # read the light-keyboard package (transitive dep of :sdk:ui)
 
 jobs:
   release:
@@ -85,12 +84,6 @@ jobs:
           echo "---- $toml ----"; cat "$toml"
 
       - name: Build signed release APK
-        env:
-          # GitHub Packages (Maven) requires auth even for public packages.
-          # The built-in token reads public packages fine; drop in a
-          # GH_PACKAGES_TOKEN repo secret (read:packages) if that ever changes.
-          GH_PACKAGES_USER: ${{ github.actor }}
-          GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           ./gradlew :tool:assembleRelease --no-daemon --stacktrace

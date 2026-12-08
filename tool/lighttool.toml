@@ -1,10 +1,11 @@
 [tool]
-id = "com.thelightphone.yubikey"
+id = "com.tthayer.yubikey"
 label = "YubiKey"
 versionCode = 3
 versionName = "0.2.1"
-# NFC lets the tool read a YubiKey held to the back of the phone. USB host
-# access needs no permission (see the SDK's LightSecurityKey).
+# NFC lets the tool read a YubiKey held to the back of the phone. The upstream
+# SDK also declares USB host support, but it does not expose a USB CCID API yet
+# (lightphone/light-sdk#349), so this tool only reads over NFC.
 permissions = ["android.permission.NFC"]
 # change if you run this on the emulator!
 # serverPackage = "com.thelightphone.sdk.emulator"

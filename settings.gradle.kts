@@ -1,11 +1,9 @@
-import java.util.Properties
-
 // The Light SDK is consumed as source via the `light-sdk/` git submodule
 // (pinned to a specific upstream commit). Neither :sdk:client nor the
 // `com.thelightphone.light-sdk` Gradle plugin are published as artifacts, so
 // we graft the submodule's projects into this build as real projects and
 // pull in its Gradle plugin via an included build. To bump the SDK:
-//   git -C light-sdk fetch && git -C light-sdk checkout <ref>
+//   git -C light-sdk fetch origin && git -C light-sdk checkout <ref>
 //   git add light-sdk && git commit
 pluginManagement {
     repositories {
@@ -15,28 +13,14 @@ pluginManagement {
     }
 }
 
-val localProperties = Properties()
-val localPropertiesFile = file("local.properties")
-if (localPropertiesFile.exists()) {
-    localPropertiesFile.inputStream().use { localProperties.load(it) }
-}
-// Reading the Light keyboard package (a transitive dep of :sdk:ui) from GitHub
-// Packages needs a token with read:packages. Set gpr.user/gpr.key in
-// local.properties or GH_PACKAGES_USER/GH_PACKAGES_TOKEN in the environment.
-val ghUsername = localProperties.getProperty("gpr.user") ?: System.getenv("GH_PACKAGES_USER")
-val ghPassword = localProperties.getProperty("gpr.key") ?: System.getenv("GH_PACKAGES_TOKEN")
-
 dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // The SDK pulls the Light keyboard and tool-manager libraries from JitPack.
         maven {
-            name = "GitHubPackages-Keyboard"
-            url = uri("https://maven.pkg.github.com/lightphone/light-keyboard")
-            credentials {
-                username = ghUsername
-                password = ghPassword
-            }
+            name = "JitPack"
+            url = uri("https://jitpack.io")
         }
     }
     // Reuse the SDK's own version catalog so this shell never drifts from
@@ -59,7 +43,7 @@ includeBuild("light-sdk/plugin")
 // LightOS-side and intentionally omitted.
 include(":lint-rules")
 project(":lint-rules").projectDir = file("light-sdk/lint-rules")
-// :sdk is just a container project (no build script); point it at the
+// :sdk is just a container project (no build logic); point it at the
 // submodule so Gradle doesn't look for a ./sdk dir at this repo's root.
 include(":sdk")
 project(":sdk").projectDir = file("light-sdk/sdk")
