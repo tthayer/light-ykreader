@@ -1,4 +1,4 @@
-package com.tthayer.yubikey.oath
+package com.tthayer.ykreader.oath
 
 import kotlin.test.Test
 import kotlin.test.assertContentEquals

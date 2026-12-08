@@ -1,4 +1,4 @@
-# yubikey-app
+# YK Reader
 
 A standalone [Light Phone III](https://www.thelightphone.com/) tool that reads
 TOTP codes from a hardware security key's OATH applet over NFC. It is a thin,
@@ -22,7 +22,7 @@ This repo is set up for submission to the Light community Tool Library:
   `tool/lighttool.toml`, `tool/build.gradle.kts`, and `tool/src/main/**`.
   There is no hand-written `AndroidManifest.xml`, `applicationId`, `namespace`,
   `versionCode`, or `versionName` in the tool build.
-- **Tool identity:** globally unique id `com.tthayer.yubikey`; `versionCode`
+- **Tool identity:** globally unique id `com.tthayer.ykreader`; `versionCode`
   and semver `versionName` are maintained by the release workflow.
 - **Permissions:** only `android.permission.NFC`; no other allowlisted or
   custom permissions are requested.
@@ -36,21 +36,20 @@ its OATH secrets and computes each code locally. TOTP codes are displayed in
 memory and disappear when the screen closes.
 
 <p align="center">
-  <img src="docs/demo.gif" alt="YubiKey tool on a Light Phone III: hold the key to the phone and see live TOTP codes counting down" width="300">
+  <img src="docs/screenshot.png" alt="YK Reader tool on a Light Phone III showing live TOTP codes read over NFC" width="300">
 </p>
 
-<sub>Animated mockup of the NFC flow — hold your key to the phone and watch the
-codes count down. Regenerate with <a href="docs/make_demo.py"><code>docs/make_demo.py</code></a>.</sub>
+<sub>Screenshot of the tool showing live TOTP codes read from a YubiKey over NFC.</sub>
 
 ## Layout
 
 ```
-yubikey-app/
+light-ykreader/
 ├── light-sdk/            # git submodule → upstream Light SDK (pinned commit)
 ├── tool/                 # the ONLY dev-owned module
 │   ├── lighttool.toml    # tool id, label, version, declared permissions
 │   ├── build.gradle.kts  # dependencies (project(":sdk:client") + light.sdk plugin)
-│   └── src/main/kotlin/com/tthayer/yubikey/
+│   └── src/main/kotlin/com/tthayer/ykreader/
 │       ├── YubiKey*.kt   # screen + view model
 │       └── oath/         # YKOATH APDU codec/session (tool-local)
 ├── settings.gradle.kts   # grafts the submodule's SDK projects into this build

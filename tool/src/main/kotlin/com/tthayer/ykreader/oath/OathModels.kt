@@ -1,4 +1,4 @@
-package com.tthayer.yubikey.oath
+package com.tthayer.ykreader.oath
 
 /** OATH credential kind. TOTP is time-based; HOTP is counter-based. */
 enum class OathType { TOTP, HOTP }

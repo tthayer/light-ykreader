@@ -1,4 +1,4 @@
-package com.tthayer.yubikey.oath
+package com.tthayer.ykreader.oath
 
 import javax.crypto.Mac
 import javax.crypto.spec.SecretKeySpec

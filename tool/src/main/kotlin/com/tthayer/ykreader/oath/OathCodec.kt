@@ -1,4 +1,4 @@
-package com.tthayer.yubikey.oath
+package com.tthayer.ykreader.oath
 
 /**
  * Pure encode/decode for the YKOATH protocol, split out from I/O so it can be

@@ -1,4 +1,4 @@
-package com.tthayer.yubikey
+package com.tthayer.ykreader
 
 import androidx.lifecycle.viewModelScope
 import com.thelightphone.sdk.LightViewModel
@@ -7,8 +7,8 @@ import com.thelightphone.sdk.nfc.LightNfc
 import com.thelightphone.sdk.nfc.LightNfcAvailability
 import com.thelightphone.sdk.nfc.LightNfcReaderConfig
 import com.thelightphone.sdk.nfc.LightNfcTechnology
-import com.tthayer.yubikey.oath.OathCode
-import com.tthayer.yubikey.oath.OathSession
+import com.tthayer.ykreader.oath.OathCode
+import com.tthayer.ykreader.oath.OathSession
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow

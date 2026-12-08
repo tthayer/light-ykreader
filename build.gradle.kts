@@ -1,4 +1,4 @@
-// Thin root for the standalone YubiKey tool. The SDK library projects and the
+// Thin root for the standalone YK Reader tool. The SDK library projects and the
 // tool are configured in settings.gradle.kts; this file only provides the
 // plugin classpath and the `ext` build knobs that the submodule's SDK build
 // scripts read via `rootProject.ext[...]`. Keep these in sync with the pinned

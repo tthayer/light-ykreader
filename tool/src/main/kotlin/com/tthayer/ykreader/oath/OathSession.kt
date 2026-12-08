@@ -1,4 +1,4 @@
-package com.tthayer.yubikey.oath
+package com.tthayer.ykreader.oath
 
 /** Thrown when the OATH applet returns a non-success status word or is absent. */
 class OathException(message: String, val statusWord: Int? = null) : Exception(message)

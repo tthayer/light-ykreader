@@ -1,4 +1,4 @@
-package com.tthayer.yubikey
+package com.tthayer.ykreader
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -33,7 +33,7 @@ import com.thelightphone.sdk.ui.LightThemeTokens
 import com.thelightphone.sdk.ui.LightTopBar
 import com.thelightphone.sdk.ui.LightTopBarCenter
 import com.thelightphone.sdk.ui.gridUnitsAsDp
-import com.tthayer.yubikey.oath.OathCode
+import com.tthayer.ykreader.oath.OathCode
 import kotlinx.coroutines.delay
 
 @InitialScreen
@@ -59,7 +59,7 @@ class YubiKeyHomeScreen(sealedActivity: SealedLightActivity) :
                     .background(LightThemeTokens.colors.background),
             ) {
                 LightTopBar(
-                    center = LightTopBarCenter.Text("YubiKey"),
+                    center = LightTopBarCenter.Text("YK Reader"),
                     modifier = Modifier.padding(bottom = 1f.gridUnitsAsDp()),
                 )
 

@@ -1,8 +1,8 @@
 [tool]
-id = "com.tthayer.yubikey"
-label = "YubiKey"
-versionCode = 4
-versionName = "0.3.0"
+id = "com.tthayer.ykreader"
+label = "YK Reader"
+versionCode = 1
+versionName = "0.1.0"
 # NFC lets the tool read a YubiKey held to the back of the phone. The upstream
 # SDK also declares USB host support, but it does not expose a USB CCID API yet
 # (lightphone/light-sdk#349), so this tool only reads over NFC.
